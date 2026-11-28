@@ -362,6 +362,10 @@ remember mode → write Off → wait for the top-up status bit (`2149` b2) to cl
   About 20 s after such a step `2122`/`2123` move by 1 K → the curve is evaluated from this filtered integer value.
   The earlier reading of `2010`/`2023` as a cooling-availability state was a coincidence with the temperature.
   candidate (copies: one capture + 117 changes in history; curve link: one step).
+  **Sign encoding differs between the copies** (frost night capture, −2 °C): `W10 46020` and `W6 45024` (`0xAFE0`)
+  carry it as a low-byte signed value (`0x00FE`), while `W15 2010`, `W15 2023` and `R2 43010` are whole-word `int16`
+  (`0xFFFE`). Decoding `45024` as a plain word shows 254 °C; the same was reported for `0xAFE0`/`0xB3C4` in
+  ryckema/Thermia_itec PR #19.
 
 ### 10.2 Defrost as seen on the bus (Eco 8, passive overnight capture at 0…3 °C, 12 defrosts in 9 h)
 

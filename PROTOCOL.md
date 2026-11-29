@@ -396,6 +396,12 @@ each one. ENERGY PR.H.W (`1151`) was ON, i.e. defrost energy taken from the DHW 
   the condenser is ~15 °C / supply ~21 °C. Whether it is a time or a temperature limit isn't clear from these data.
   Result on this installation: more energy and heater use than with ON → ON kept. confirmed (one night).
   The same b4 meaning (`0x11`, defrost using building heat) is reported independently on an iTec XT10.
+- **`2149` b4/b5 follow the circuit the defrost is running on, not only the mode at its start.** On the ENERGY
+  PR.H.W OFF night the word went `17` → `34` in the middle of the defrost, in the same seconds as the DHW valve
+  (`43020` b0) switched to the tank. With ON every defrost ran on the tank from the start (`34`, valve on). On an
+  iTec XT10 a defrost during DHW charging set b1 + b5 (`0x22`) while the supply fell 24 K and the tank top stayed at
+  52 °C. The top sensor alone doesn't show tank use: here a defrost on the tank lowers the bottom sensor (`43004`,
+  1–4 K in 12 min) while the top (`43003`) moves 0–1 K (10 defrosts, one night). candidate (b5 seen with the valve on the tank on two nights here, once on XT10).
 
 ---
 

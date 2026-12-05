@@ -403,6 +403,25 @@ each one. ENERGY PR.H.W (`1151`) was ON, i.e. defrost energy taken from the DHW 
   52 °C. The top sensor alone doesn't show tank use: here a defrost on the tank lowers the bottom sensor (`43004`,
   1–4 K in 12 min) while the top (`43003`) moves 0–1 K (10 defrosts, one night). candidate (b5 seen with the valve on the tank on two nights here, once on XT10).
 
+
+### 10.3 Circulation pumps (controller outputs)
+
+The iTec Eco installation guide (component list and wiring, ch. 6.10–6.13) gives the controller outputs for up to four
+circulation pumps. Which ones exist depends on the indoor unit and the plumbing:
+
+| Pump (guide item) | Role | Bus |
+|---|---|---|
+| Condenser circulation pump (308) | water through the condenser; variable speed (PWM). Without a buffer tank it also drives the heating system | `43023` (`A80F`) speed % — confirmed |
+| System circulation pump (36) | with a **buffer tank**: the condenser pump charges the buffer, this pump circulates buffer → heating system. Built into the indoor unit on Total EQ / Total HQ (60 l volume vessel) | `43024` (`A810`) speed % — candidate |
+| Heating circuit 1 / 2 pumps (109 / 209) | mixed circuits, each with its own 3-way valve (107 / 207) and supply sensor (108 / 208); both circuits are fed at the same time, the controller does not alternate between them | not mapped |
+
+- On an iTec ECO Total HQ (two pumps), `A810` was reported at 10 % during hot water, 30–66 % in heating (following the
+  OPTIMUM ΔT) and 5–10 % during defrost, while `A80F` follows the OPTIMUM flow limits. candidate (another user's live
+  captures, one unit).
+- On an Eco 8 with a single (condenser) pump and no buffer, `43024` only toggles between 5 and 10 and moves with the
+  operating mode — consistent with a speed command for a pump that is not installed. candidate.
+- The only alternation the controller does is heating ↔ hot water (and pool), by HEATING TIME / HOT WATER TIME.
+
 ---
 
 ## 11. Modes and key enums

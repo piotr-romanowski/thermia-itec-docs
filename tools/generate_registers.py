@@ -31,7 +31,7 @@ SLAVE_NAME = {
 NAME_OVERRIDES = {
     "R2 reg43013": "Unknown (constant ~16.8)",
     "W2 reg43022": "Operation mode / request (candidate)",
-    "W2 reg43024": "Unknown (counter/phase?)",
+    "W2 reg43024": "Heating (system) circulation pump speed, A810 (two-pump models)",
     "W10 reg46021": "Room setpoint (push to sensor)",
     "W15 reg1092": "Cooling 1092 (unmapped)",
     "W15 reg1098": "Cooling 1098 (unmapped)",

@@ -176,11 +176,11 @@ write are in [`PROTOCOL.md`](PROTOCOL.md) — this file is the address list.
 | `W15 reg2036` | Outdoor unit status |  | 1 |  | candidate |
 | `W15 reg2068` | Current limiter reading |  | 1 |  | candidate |
 | `W15 reg2074` | Heating allowed blink (mirror) |  | 1 |  | candidate |
-| `W15 reg2080` | Evaporator pressure (outdoor unit) | bar | 0.1 |  | candidate |
+| `W15 reg2080` | High-side pressure (outdoor unit) | bar | 0.1 |  | candidate |
 | `W15 reg2081` | Suction temperature (outdoor unit) | °C | 0.1 |  | candidate |
 | `W15 reg2085` | Evaporator temperature (outdoor unit) | °C | 0.1 |  | candidate |
-| `W15 reg2086` | Reference superheat (outdoor unit) |  | 1 |  | candidate |
-| `W15 reg2087` | Superheat (outdoor unit) | K | 0.1 |  | candidate |
+| `W15 reg2086` | Reference superheat (outdoor unit) | K | 0.01 |  | candidate |
+| `W15 reg2087` | Superheat (outdoor unit) | K | 0.01 |  | candidate |
 | `W15 reg2088` | Expansion valve opening (outdoor unit) |  | 1 |  | candidate |
 | `W15 reg2089` | Outdoor unit max frequency ratio | % | 1 |  | candidate |
 | `W15 reg2094` | Outdoor unit component status |  | 1 |  | candidate |

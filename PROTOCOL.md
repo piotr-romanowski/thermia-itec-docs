@@ -185,8 +185,14 @@ match a capture of a genuine gateway on an iTec Eco 5 byte for byte. confirmed.
   page `04BA` and `085F`; the gateway ACKs **none** of them (a genuine gateway capture on an Eco 5 doesn't either).
   Challenges #1 and #2 were left unanswered (the gateway was still booting), #3 was answered and `03E8` followed
   0.2–0.5 s later. So a later challenge is accepted; the first one is not required, and no ACK before approval is
-  needed. Whether ACKing pages before approval can block the session is open (one report from another unit: with those
-  ACKs the controller moved on to `0662` and the session never started).
+  needed.
+- **Do not ACK any page before the approval answer has been sent.** Confirmed on a second unit (iTec Eco Plus 230-1,
+  DISPLAY 2.3.0, same key and algorithm): while the gateway ACKed `04BA`/`085F`/`0662` before answering, the controller
+  moved on to `0662` and the session never started; with those ACKs withheld and every challenge answered, `03E8`
+  followed ~9 s after the first answer and the full session ran (config pages, runtime pages, `0708` polls). Whether
+  answering only the first challenge is enough is not yet known (both changes were made together).
+- On an Eco 8 the display shows an **“O”** symbol when the gateway is connected and an **“O” with a bar inside** once
+  the session is online (another unit showed no symbol despite a working session).
 
 ---
 
@@ -578,7 +584,9 @@ directly (`parameter = start + offset`, value via `REGISTERS.md`) without this l
 ```
 `055A..06E5` (indices 17–28) is the calendar block (§12). `06EA` (index 29) is the clock page (§14.3).
 
-**Runtime pages (10):** `07D0 07E4 07F8 080C 0820 0834 0848 0864 0870 0884`. Requested/cleared via `W4` bits —
+**Runtime pages (10):** `07D0 07E4 07F8 080C 0820 0834 0848 0864 0870 0884`. Page `07D0` starts
+with register `2000` = supply line temperature (integer °C; on Eco 8 it matches the passive supply reading `43000`
+within seconds; OEM definitions: `2001` = return line). Requested/cleared via `W4` bits —
 `07D0`→b0, `07E4`→b1, `07F8`→b2, `080C`→b3, `0820`→b4, `0848`→b6, `0864`→b8 (holds `2149` operation-status),
 `0870`→b9. (`0834` is ACK-required but not a request bit.)
 

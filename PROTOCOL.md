@@ -181,6 +181,12 @@ match a capture of a genuine gateway on an iTec Eco 5 byte for byte. confirmed.
   file outside version control rather than compile it in.
 - Timing: answer within ~30–60 ms. Unanswered, the controller gives up after a few challenges (an Eco 8 sends
   6 in ~28 s); it does not offer a new session until the next restart.
+- Cold-start sequence seen on an Eco 8 (two power cycles, identical): before the first challenge the controller repeats
+  page `04BA` and `085F`; the gateway ACKs **none** of them (a genuine gateway capture on an Eco 5 doesn't either).
+  Challenges #1 and #2 were left unanswered (the gateway was still booting), #3 was answered and `03E8` followed
+  0.2–0.5 s later. So a later challenge is accepted; the first one is not required, and no ACK before approval is
+  needed. Whether ACKing pages before approval can block the session is open (one report from another unit: with those
+  ACKs the controller moved on to `0662` and the session never started).
 
 ---
 

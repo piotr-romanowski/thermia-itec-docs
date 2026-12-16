@@ -13,6 +13,23 @@ and the online-gateway session — without the paid Thermia Online module.
 - **[REGISTERS.md](REGISTERS.md)** — the register map: a slim per-slave table (name, unit, scale, sign,
   status), generated from the maintained register map.
 
+## Recent changes
+
+Newest first; full history in the commit log.
+
+- **2026-12-16** — PROTOCOL §7.1: a desired-page write raises the page bit in **both** the push word (`W1`/`W0`) and
+  the read word (`W3`/`W2`); the controller then pulls the page with FC03 and republishes it (= confirmation).
+  The push bit alone was reported to leave the controller re-reading the page until a power cycle.
+- **2026-12-15** — PROTOCOL §6.1: **do not ACK any page before the approval answer** (confirmed on a second unit,
+  Eco Plus, same algorithm); cold-start sequence on Eco 8; panel symbol “O” / “O with a bar” (online session,
+  needs `W5 = 0x0006`); page `07D0` starts with supply/return in whole °C.
+- **2026-12-09** — REGISTERS: supply/return `2000`/`2001`, outdoor-unit refrigerant circuit `2080–2088` (candidate).
+- **2026-12-08** — `2020` = outdoor-unit temperature (whole °C, signed).
+- **2026-12-05** — PROTOCOL §10.3: circulation pumps (condenser vs system pump on two-pump models).
+- **2026-11-28/29** — controller output bits `43020`/`43021`; outdoor temperature copies; defrost with ENERGY PR.H.W
+  OFF; `2149` bits follow the active circuit.
+- **2026-11-22** — PROTOCOL §6.1: approval algorithm (XXTEA; key not included).
+
 ## Status and scope
 
 - Facts are tagged `confirmed` (verified on an Eco 8), `candidate` (observed, not fully verified), or

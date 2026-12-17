@@ -220,13 +220,16 @@ To change a setting at address `A` (page `P`, offset `o`):
 1. Make sure you hold the current image of page `P` (request a **read** of `P` if you don't — bit in `W3`/`W2`).
 2. Put the modified word into your copy of page `P` and raise the bit for `P` in **both** the push word (`W1`/`W0`)
    **and** the matching read word (`W3`/`W2`) — e.g. `03E8`: `W1 = 0x0001` and `W3 = 0x0001`. This is what the genuine
-   gateway does (Eco 5 capture) and what my Eco 8 writes use. One report from another unit: with the push bit alone
-   (`W1` only, `W5 = 0`) the controller re-read the page with FC03 endlessly, stopped polling `0708` and needed a power
-   cycle.
+   gateway does (Eco 5 capture) and what my Eco 8 writes use; confirmed on a second unit (Eco Plus 230-1, DISPLAY
+   2.3.0: room setpoint `03F4` written and shown on the panel). With the push bit alone (`W1` only, `W5 = 0`) that unit
+   re-read the page with FC03 endlessly, stopped polling `0708` and needed a power cycle.
 3. The controller reads your page image with **FC03** (start = `P`, same word count) right after the mailbox reply;
    answer it with a plain FC03 response carrying the full page. It then republishes `P` (FC16).
    **Confirmation = it republishes the identical page.** Keep both bits set until that republish, then clear them
    (or clear them after the timeout).
+   **Missed window:** if the gateway does not answer the FC03 pull in time (reported: slow Wi-Fi past the 20 s
+   timeout), the controller keeps re-reading the page and stops polling `0708`. Reported recovery without a power
+   cycle: answer that leftover FC03 pull with the desired page image (Eco Plus; not reproduced on my Eco 8).
 4. **`one_shot` commands** (e.g. DHW boost `1072`) are *commands, not settings*: after accepting, the controller
    publishes the page with that word back at **0** (and the page shape/length may differ). Treat “own word back
    at 0” as accepted, not as a mismatch.

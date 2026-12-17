@@ -17,6 +17,8 @@ and the online-gateway session — without the paid Thermia Online module.
 
 Newest first; full history in the commit log.
 
+- **2026-12-17** — PROTOCOL §7.1: write with `W1`+`W3` confirmed on a second unit (Eco Plus); a missed FC03 pull
+  leaves the controller re-reading the page — answering the leftover pull with the desired image recovers it (reported).
 - **2026-12-16** — PROTOCOL §7.1: a desired-page write raises the page bit in **both** the push word (`W1`/`W0`) and
   the read word (`W3`/`W2`); the controller then pulls the page with FC03 and republishes it (= confirmation).
   The push bit alone was reported to leave the controller re-reading the page until a power cycle.

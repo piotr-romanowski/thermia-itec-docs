@@ -17,6 +17,8 @@ and the online-gateway session — without the paid Thermia Online module.
 
 Newest first; full history in the commit log.
 
+- **2026-12-25** — PROTOCOL §6: known session refusal on an iTec Total with DISPLAY 2.1.0 (correct answers, no early
+  ACKs); working units are 2.3.0–2.4.0; cause unproven, display not field-updatable (reported).
 - **2026-12-17** — PROTOCOL §7.1: write with `W1`+`W3` confirmed on a second unit (Eco Plus); a missed FC03 pull
   leaves the controller re-reading the page — answering the leftover pull with the desired image recovers it (reported).
 - **2026-12-16** — PROTOCOL §7.1: a desired-page write raises the page bit in **both** the push word (`W1`/`W0`) and

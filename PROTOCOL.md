@@ -191,6 +191,11 @@ match a capture of a genuine gateway on an iTec Eco 5 byte for byte. confirmed.
   moved on to `0662` and the session never started; with those ACKs withheld and every challenge answered, `03E8`
   followed ~9 s after the first answer and the full session ran (config pages, runtime pages, `0708` polls). Whether
   answering only the first challenge is enough is not yet known (both changes were made together).
+- **Known refusal: iTec Total, DISPLAY 2.1.0** (reported). Correct answers to every challenge (24/24 over four power
+  cycles), no ACKs before or after, yet the controller only repeats `04BA`/`085F`: no `0662`, `03E8` or `0708`.
+  Sessions work on DISPLAY 2.3.0 (Eco 8, Eco Plus) and 2.4.0 (XT10). A version limit below 2.3 is the likely
+  explanation but unproven (one unit). The installer could not update that display in the field; going above
+  2.1.0 would mean replacing the display. If a session never starts, check the DISPLAY version first.
 - On an Eco 8 the display shows an **“O”** symbol when the gateway is connected and an **“O” with a bar inside** once
   the session is online (another unit showed no symbol despite a working session).
 

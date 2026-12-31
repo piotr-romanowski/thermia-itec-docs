@@ -17,6 +17,10 @@ and the online-gateway session — without the paid Thermia Online module.
 
 Newest first; full history in the commit log.
 
+- **2026-12-31** — REGISTERS: page `0x0F 0820` (`W15 reg2080–2093`) relabelled. The old names (high-side pressure,
+  suction, superheat, EXV opening) came from OEM gateway definitions and are wrong on iTec. Word map from Korsberg's
+  display-checked table (XT10); on my Eco 8 words 0, 1, 3, 7 and 8 match the confirmed condenser in/out, discharge,
+  supply setpoint and compressor Hz registers. Words 2, 4, 6, 10, 11 and 13 added as candidates. Thanks, Korsberg.
 - **2026-12-25** — PROTOCOL §6: known session refusal on an iTec Total with DISPLAY 2.1.0 (correct answers, no early
   ACKs); working units are 2.3.0–2.4.0; cause unproven, display not field-updatable (reported).
 - **2026-12-17** — PROTOCOL §7.1: write with `W1`+`W3` confirmed on a second unit (Eco Plus); a missed FC03 pull

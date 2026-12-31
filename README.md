@@ -17,6 +17,11 @@ and the online-gateway session — without the paid Thermia Online module.
 
 Newest first; full history in the commit log.
 
+- **2026-12-31** — REGISTERS: electric heater steps confirmed on my Eco 8: `W15 reg2013` (page `07D0` word 13) bit 7 =
+  step 1 (3 kW), `W15 reg2014` (word 14) bit 4 = step 2 (6 kW, same as `W2 reg43021` bit 4). Checked against the
+  pump's energy meter on 27 and 28 Dec (+2.8–2.9 kW for step 1, ~6 kW for step 2; step 1 switches off when step 2
+  switches on). Korsberg verified the same bits physically on an XT10 (`07DD` bit 7, `07DE` bit 4). Thanks!
+  Bit 3 of `reg2014` (step 3) is still a candidate.
 - **2026-12-31** — REGISTERS: page `0x0F 0820` (`W15 reg2080–2093`) relabelled. The old names (high-side pressure,
   suction, superheat, EXV opening) came from OEM gateway definitions and are wrong on iTec. Word map from Korsberg's
   display-checked table (XT10); on my Eco 8 words 0, 1, 3, 7 and 8 match the confirmed condenser in/out, discharge,
